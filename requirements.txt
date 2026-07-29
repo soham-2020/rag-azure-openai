@@ -1,0 +1,23 @@
+# Azure OpenAI RAG Q&A System — Dependencies
+# Install with: pip install -r requirements.txt
+
+# Azure OpenAI SDK (must be >=1.30 for structured output support)
+openai>=1.30.0
+
+# PDF text extraction
+pypdf>=4.0.0
+
+# LangChain text splitter utility (only this module is used — no chains)
+langchain-text-splitters>=0.2.0
+
+# Numerical operations for cosine similarity
+numpy>=1.26.0
+
+# Load environment variables from .env file
+python-dotenv>=1.0.0
+
+# Data validation and structured output schema
+pydantic>=2.0.0
+
+# PDF generation for the project documentation
+fpdf2>=2.7.0
