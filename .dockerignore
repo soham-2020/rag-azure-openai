@@ -1,0 +1,41 @@
+# .dockerignore
+# Exclude files that must NOT end up inside the Docker image.
+# Keeps the image small and prevents secrets from leaking.
+
+# Secrets — never bake into the image
+.env
+
+# Local PDF input & output (mounted as volumes at runtime)
+pdfs/
+logs/
+queries_log.json
+
+# Python caches (rebuilt inside the image)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Generated guide PDF (not needed in the image)
+rag_project_complete_guide.pdf
+generate_guide_pdf.py
+
+# Git history
+.git/
+.gitignore
+
+# Tests / CI (not needed at runtime)
+tests/
+*.md
