@@ -1,0 +1,33 @@
+# .gitignore for Azure OpenAI RAG Project
+
+# Environment variables — NEVER commit your real keys
+.env
+
+# Query log (can contain sensitive document content)
+queries_log.json
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Distribution / build artifacts
+build/
+dist/
+*.egg-info/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
