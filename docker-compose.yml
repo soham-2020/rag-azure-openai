@@ -1,0 +1,40 @@
+# docker-compose.yml
+# ─────────────────────────────────────────────────────────────────────────────
+# Local development helper. Lets you spin up the RAG system with:
+#
+#   docker compose run --rm rag
+#
+# Your .env file is passed through automatically — never committed to git.
+# ─────────────────────────────────────────────────────────────────────────────
+
+version: "3.9"
+
+services:
+  rag:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime          # build the final runtime stage only
+
+    image: rag-azure:latest
+
+    # ── Credentials: loaded from your local .env file ──────────────────────
+    # The .env file is NOT copied into the image — only read by docker compose.
+    env_file:
+      - .env
+
+    # ── Volumes ─────────────────────────────────────────────────────────────
+    volumes:
+      # Mount a local folder as the PDF input directory.
+      # Put your PDF here: ./pdfs/document.pdf
+      - ./pdfs:/app/data
+
+      # Persist the queries_log.json between container restarts.
+      - ./logs:/app/logs
+
+    # ── Interactive mode (required for input() in rag_azure.py) ─────────────
+    stdin_open: true
+    tty: true
+
+    # ── Override default command if you want a different mode ────────────────
+    # command: ["python", "rag_azure.py", "/app/data/document.pdf", "--mode", "structured"]
